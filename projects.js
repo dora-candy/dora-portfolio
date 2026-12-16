@@ -26,8 +26,8 @@ const ROOM_ITEMS = [
     art: 'art-lightstick',
     alt: 'LP 플레이어 옆 굿즈 코너의 응원봉',
     color: '#8fb3ee',
-    wide: { x: 26.875, y: 29, w: 7.5, h: 18 },
-    tall: { x: 31.11, y: 36.84, w: 12.22, h: 9.47 },
+    wide: { x: 26.45, y: 28, w: 7.5, h: 18 },
+    tall: { x: 32.594, y: 35.368, w: 12.222, h: 9.474 },
   },
   {
     id: 'tearwalk',
@@ -38,8 +38,8 @@ const ROOM_ITEMS = [
     art: 'art-cleanser',
     alt: '케어 바구니 앞에 겹쳐 놓인 눈물 세정제 병',
     color: '#9fc2e8',
-    wide: { x: 15.625, y: 80, w: 7.5, h: 16 },
-    tall: { x: 13.33, y: 85.79, w: 12.22, h: 8.42 },
+    wide: { x: 16.875, y: 80, w: 7.5, h: 16 },
+    tall: { x: 15.667, y: 85.789, w: 12.222, h: 8.421 },
   },
   {
     id: 'blog',
@@ -51,8 +51,8 @@ const ROOM_ITEMS = [
     art: 'art-laptop',
     alt: '책상 위 노트북',
     color: '#e3c9a0',
-    wide: { x: 69.375, y: 36.7, w: 13.75, h: 14.5 },
-    tall: { x: 62.22, y: 39.05, w: 22.22, h: 6.95 },
+    wide: { x: 70.625, y: 35.9, w: 13.75, h: 14.5 },
+    tall: { x: 61.478, y: 40.147, w: 22.222, h: 6.947 },
   },
   {
     id: 'gift',
@@ -61,7 +61,7 @@ const ROOM_ITEMS = [
     art: 'art-gift',
     alt: '리본 달린 선물 상자',
     color: '#a9c4f0',
-    wide: { x: 80.625, y: 21, w: 7.5, h: 12 },
-    tall: { x: 76.67, y: 27.89, w: 12.22, h: 6.32 },
+    wide: { x: 78.1, y: 18.72, w: 7.5, h: 12 },
+    tall: { x: 75.933, y: 27.821, w: 12.222, h: 6.316 },
   },
 ];

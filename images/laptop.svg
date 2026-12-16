@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 145">
   <title>노트북</title>
-  <style>* { vector-effect: non-scaling-stroke; stroke-width: 3px; }</style>
+  <style>* { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }</style>
   <g stroke="#4a5670" stroke-linejoin="round" stroke-linecap="round">
     <!-- 화면: 살짝 뒤로 젖혀져 위가 좁음 -->
-    <path d="M44 6 H176 Q184 6 185 14 L190 96 H30 L35 14 Q36 6 44 6 Z" fill="#f6eedc"/>
-    <path d="M52 16 H168 L172 88 H48 Z" fill="#e9f1ff"/>
+    <path d="M34 6 H166 Q174 6 175 14 L182 96 H22 L27 14 Q28 6 34 6 Z" fill="#f6eedc"/>
+    <path d="M42 16 H158 L163 88 H39 Z" fill="#e9f1ff"/>
     <!-- 키보드 판: 위에서 내려다봐서 앞이 넓은 사다리꼴 -->
-    <path d="M30 96 H190 L214 128 H6 Z" fill="#efdcbb"/>
+    <path d="M22 96 H182 L214 128 H6 Z" fill="#efdcbb"/>
     <path d="M6 128 H214 V134 Q214 140 206 140 H14 Q6 140 6 134 Z" fill="#e3c9a0"/>
-    <path d="M48 102 H172 L180 114 H40 Z" fill="#e3c9a0"/>
-    <path d="M92 118 H128 L130 124 H90 Z" fill="#e3c9a0"/>
+    <path d="M40 102 H166 L176 114 H34 Z" fill="#e3c9a0"/>
+    <path d="M88 118 H124 L127 124 H86 Z" fill="#e3c9a0"/>
   </g>
-  <rect x="60" y="26" width="52" height="8" rx="4" fill="#6C9CE4"/>
-  <rect x="60" y="42" width="92" height="6" rx="3" fill="#b9cbe6"/>
-  <g transform="translate(152 66)" stroke="#4a5670" stroke-linejoin="round">
+  <rect x="52" y="26" width="52" height="8" rx="4" fill="#6C9CE4"/>
+  <rect x="52" y="42" width="92" height="6" rx="3" fill="#b9cbe6"/>
+  <g transform="translate(144 66)" stroke="#4a5670" stroke-linejoin="round">
     <path d="M-11 11 C -13 0 -13 -5 -9 -13 L -5 -6 C -2 -7 2 -7 5 -6 L 9 -13 C 13 -5 13 0 11 11 Z" fill="#ffffff"/>
   </g>
+  <circle cx="140" cy="67" r="2" fill="#141418"/>
   <circle cx="148" cy="67" r="2" fill="#141418"/>
-  <circle cx="156" cy="67" r="2" fill="#141418"/>
-  <ellipse cx="152" cy="72" rx="2.2" ry="1.5" fill="#141418"/>
+  <ellipse cx="144" cy="72" rx="2.2" ry="1.5" fill="#141418"/>
 </svg>

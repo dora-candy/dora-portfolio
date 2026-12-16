@@ -24,8 +24,9 @@
   --dim: rgba(74, 86, 112, .35);   /* 창이 열렸을 때 뒤를 어둡게 */
   --lift: 0 4px 0 rgba(74, 86, 112, .18);   /* 살짝 떠 있는 그림자 */
 
-  /* 선 — 모든 그림 · 테두리 굵기를 하나로 */
+  /* 선 — 겉선(물건의 바깥 윤곽 · 버튼 · 카드 테두리)은 굵게, 안쪽 선은 가늘게 */
   --line-w: 3px;
+  --line-w-in: 1.5px;
 
   /* 모서리 */
   --r-pill: 999px;   /* 이름판 · 상단 이름 자리 · 돌아가기 */
@@ -38,9 +39,9 @@
   --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
 }
 
-/* 600px 이하: 선을 2px로 (작은 화면에서 선이 너무 굵어 보이지 않게) */
+/* 600px 이하: 선을 한 단계 가늘게 (작은 화면에서 선이 너무 굵어 보이지 않게) */
 @media (max-width: 600px) {
-  :root { --line-w: 2px; }
+  :root { --line-w: 2px; --line-w-in: 1px; }
 }
 
 * { box-sizing: border-box; }
@@ -56,11 +57,14 @@ body {
   line-height: 1.5;
 }
 
-/* 모든 그림의 선: 그림 크기와 상관없이 화면에서 --line-w 굵기 */
-.room-art *, .item-art *, .dora-svg *, .icon-art * {
+/* 모든 그림의 선: 그림 크기와 상관없이 화면에서 같은 굵기
+   안쪽 선은 --line-w-in, 바깥 윤곽(class="out")은 --line-w.
+   사물 · DORA의 바깥 윤곽은 그림 전체 모양을 따라 그리는 테두리(filter)로 만듦 */
+.room-art *, .item-art *, .dora-svg * {
   vector-effect: non-scaling-stroke;
-  stroke-width: var(--line-w);
+  stroke-width: var(--line-w-in);
 }
+.room-art .out { stroke-width: var(--line-w); }
 
 /* 키보드 초점 표시 (공통) */
 :focus { outline: none; }
@@ -95,7 +99,7 @@ body.home { overflow: hidden; }
 .dora {
   position: absolute;
   left: 39.375%;
-  top: 49.5%;
+  top: 42%;
   width: 21.25%;
   height: 41%;
   padding: 0;
@@ -109,11 +113,18 @@ body.home { overflow: hidden; }
   height: 100%;
   display: block;
   overflow: visible;
+  filter:
+    drop-shadow(var(--line-w) 0 0 var(--ink)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--ink))
+    drop-shadow(0 var(--line-w) 0 var(--ink)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--ink))
+    drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   transition: filter .25s ease;
 }
 .dora:hover .dora-svg,
 .dora:focus-visible .dora-svg {
-  filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
+  filter:
+    drop-shadow(var(--line-w) 0 0 var(--ink)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--ink))
+    drop-shadow(0 var(--line-w) 0 var(--ink)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--ink))
+    drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
 }
 /* 숨 쉬듯 아주 조금 오르내림 */
 .dora-breath {
@@ -156,8 +167,10 @@ body.home { overflow: hidden; }
   height: 100%;
   display: block;
   overflow: visible;
-  /* 평소: 사물과 어울리는 색의 테두리 (+ 꺼져 있는 빛 두 겹) */
+  /* 평소: 진한 겉선 + 사물과 어울리는 색의 테두리 (+ 꺼져 있는 빛 두 겹) */
   filter:
+    drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
+    drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
     drop-shadow(var(--line-w) 0 0 var(--c)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--c))
     drop-shadow(0 var(--line-w) 0 var(--c)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--c))
     drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
@@ -170,6 +183,8 @@ body.home { overflow: hidden; }
 .item:focus-visible .item-art,
 .item.is-armed .item-art {
   filter:
+    drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
+    drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
     drop-shadow(var(--line-w) 0 0 var(--glow-edge)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--glow-edge))
     drop-shadow(0 var(--line-w) 0 var(--glow-edge)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--glow-edge))
     drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
@@ -180,12 +195,16 @@ body.home { overflow: hidden; }
 @keyframes hello {
   0%, 100% {
     filter:
+      drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
+      drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
       drop-shadow(var(--line-w) 0 0 var(--c)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--c))
       drop-shadow(0 var(--line-w) 0 var(--c)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--c))
       drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   }
   50% {
     filter:
+      drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
+      drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
       drop-shadow(var(--line-w) 0 0 var(--glow-edge)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--glow-edge))
       drop-shadow(0 var(--line-w) 0 var(--glow-edge)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--glow-edge))
       drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
@@ -262,7 +281,7 @@ body.home { overflow: hidden; }
 .bubble {
   position: absolute;
   left: 50%;
-  bottom: 52%;
+  bottom: 57.5%;
   width: 30%;
   min-height: 3.2em;
   transform: translateX(-50%) scale(0);
@@ -407,6 +426,7 @@ body.home { overflow: hidden; }
   border-radius: var(--r-tile);
   overflow: visible;
 }
+.link-group a .item-art { filter: drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line)) drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line)); }
 
 /* ---------- DORA 등록증 ---------- */
 .idcard {
@@ -474,7 +494,7 @@ body.home { overflow: hidden; }
   .scene { aspect-ratio: 9 / 19; width: min(100vw, 47.37vh); width: min(100vw, 47.37svh); }
   .room-wide { display: none; }
   .room-tall { display: block; }
-  .dora { left: 28.89%; top: 59.05%; width: 42.22%; height: 24.1%; }
+  .dora { left: 28.89%; top: 59.6%; width: 42.22%; height: 24.1%; }
   .item { --x: var(--tx); --y: var(--ty); --w: var(--tw); --h: var(--th); }
   .hud {
     top: 1.6%;
@@ -486,7 +506,7 @@ body.home { overflow: hidden; }
   .notebook-btn { grid-area: btn; min-width: 56px; min-height: 56px; padding: 6px 10px 4px; font-size: 13px; }
   .notebook-btn img { width: 26px; height: 26px; }
   .banner { grid-area: banner; justify-self: center; max-width: 100%; font-size: 15px; padding: .45em 1.1em .4em; }
-  .bubble { width: 76%; bottom: 41.5%; padding: .7em 1em; }
+  .bubble { width: 76%; bottom: 41%; padding: .7em 1em; }
   .bubble-text { font-size: 17px; }
   .bubble.is-bark .bubble-text { font-size: 32px; }
 }

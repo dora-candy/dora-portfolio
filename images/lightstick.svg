@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180">
   <title>응원봉</title>
-  <style>* { vector-effect: non-scaling-stroke; stroke-width: 3px; }</style>
-  <ellipse cx="60" cy="172" rx="22" ry="5" fill="#4a5670" fill-opacity="0.16"/>
+  <style>* { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }</style>
   <g stroke="#4a5670" stroke-linejoin="round" stroke-linecap="round">
     <!-- 손잡이: 원통 (아래 끝이 타원) -->
     <path d="M47 92 V164 A13 5 0 0 0 73 164 V92" fill="#fbfdff"/>
