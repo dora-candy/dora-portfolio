@@ -31,17 +31,33 @@
   }
 
   // 페이지 안에 넣어 둔 그림(template)을 꺼내 씀. 없으면 그림 파일로
-  function artFor(item, alt) {
+  function artFor(item, alt, onlyWide) {
     const t = item.art && document.getElementById(item.art);
     if (t) {
-      const svg = t.content.firstElementChild.cloneNode(true);
-      if (alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', alt); svg.removeAttribute('aria-hidden'); }
-      return svg;
+      const frag = document.createDocumentFragment();
+      t.content.querySelectorAll('svg').forEach(function (src) {
+        if (onlyWide && !src.classList.contains('art-wide')) return;
+        const svg = src.cloneNode(true);
+        if (alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', alt); svg.removeAttribute('aria-hidden'); }
+        frag.appendChild(svg);
+      });
+      return frag;
     }
     const img = document.createElement('img');
     img.src = item.image;
     img.alt = alt;
     return img;
+  }
+
+  // 사물이 저마다 다른 박자로 살짝 흔들림 — 한 번 흔들릴 때마다 세기 · 빠르기를 새로 뽑음
+  function wobble(el) {
+    function pick() {
+      el.style.setProperty('--wob-a', (1.2 + Math.random() * 1.8).toFixed(2) + 'deg');
+      el.style.setProperty('--wob-t', (2.4 + Math.random() * 2.2).toFixed(2) + 's');
+    }
+    pick();
+    el.style.setProperty('--wob-d', (-Math.random() * 3).toFixed(2) + 's');
+    el.addEventListener('animationiteration', function (e) { if (e.target === el) pick(); });
   }
 
   // 1) 방 안 사물 만들기
@@ -56,7 +72,6 @@
     }
     el.setAttribute('aria-label', item.name + (item.newTab ? ' (새 탭에서 열려요)' : ''));
     const s = el.style;
-    s.setProperty('--c', item.color);
     s.setProperty('--wx', item.wide.x + '%');
     s.setProperty('--wy', item.wide.y + '%');
     s.setProperty('--ww', item.wide.w + '%');
@@ -67,6 +82,7 @@
     s.setProperty('--th', item.tall.h + '%');
 
     el.appendChild(artFor(item, item.alt));
+    wobble(el);
 
     el.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'mouse') setBanner(item.name);
@@ -119,7 +135,7 @@
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = item.href;
-      const icon = artFor(item, '');
+      const icon = artFor(item, '', true);
       const label = document.createElement('span');
       label.textContent = item.name;
       a.appendChild(icon);
