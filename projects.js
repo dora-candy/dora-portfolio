@@ -8,9 +8,9 @@
   newTab : true면 새 탭으로 엶 (외부 사이트)
   group  : ‘작업 수첩’에서 묶을 이름 (없으면 수첩에 넣지 않음)
   image  : images 폴더의 그림 (원본 파일)
-  art    : index.html 안에 넣은 같은 그림(template id) — 선 굵기를 공통 값으로 조절하려고 이걸 씀
+  art    : index.html 안에 넣은 같은 그림(template id). 넓은 방 · 세로 방 그림이 하나씩 들어 있음
+           (방과 같은 투시로 tools/make_items.py가 그림 → wide · tall 위치도 그 그림 범위에서 나온 값)
   alt    : 그림 설명
-  color  : 평소 테두리 색
   wide   : 넓은 화면(가로 1600 × 세로 1000 장면)에서의 위치 · 크기, 장면 대비 %
   tall   : 휴대폰 세로(가로 900 × 세로 1900 장면)에서의 위치 · 크기, 장면 대비 %
 
@@ -25,9 +25,8 @@ const ROOM_ITEMS = [
     image: 'images/lightstick.svg',
     art: 'art-lightstick',
     alt: 'LP 플레이어 옆 굿즈 코너의 응원봉',
-    color: '#8fb3ee',
-    wide: { x: 27, y: 26, w: 7.5, h: 18 },
-    tall: { x: 32.594, y: 35.368, w: 12.222, h: 9.474 },
+    wide: { x: 28.45, y: 27.312, w: 4.875, h: 17.055 },
+    tall: { x: 34.689, y: 37.796, w: 7.21, h: 7.319 },
   },
   {
     id: 'tearwalk',
@@ -37,9 +36,8 @@ const ROOM_ITEMS = [
     image: 'images/cleanser.svg',
     art: 'art-cleanser',
     alt: '케어 바구니 앞에 겹쳐 놓인 눈물 세정제 병',
-    color: '#9fc2e8',
-    wide: { x: 16.875, y: 80, w: 7.5, h: 16 },
-    tall: { x: 15.667, y: 85.789, w: 12.222, h: 8.421 },
+    wide: { x: 17.967, y: 80.064, w: 4.577, h: 17.415 },
+    tall: { x: 18.886, y: 84.624, w: 8.441, h: 9.843 },
   },
   {
     id: 'blog',
@@ -50,9 +48,8 @@ const ROOM_ITEMS = [
     image: 'images/laptop.svg',
     art: 'art-laptop',
     alt: '책상 위 노트북',
-    color: '#e3c9a0',
-    wide: { x: 70.625, y: 35.9, w: 13.75, h: 14.5 },
-    tall: { x: 61.478, y: 40.147, w: 22.222, h: 6.947 },
+    wide: { x: 66.441, y: 37.186, w: 13.933, h: 15.364 },
+    tall: { x: 59.833, y: 41.606, w: 17.083, h: 6.868 },
   },
   {
     id: 'gift',
@@ -60,8 +57,7 @@ const ROOM_ITEMS = [
     image: 'images/gift.svg',
     art: 'art-gift',
     alt: '리본 달린 선물 상자',
-    color: '#a9c4f0',
-    wide: { x: 78.1, y: 18.72, w: 7.5, h: 12 },
-    tall: { x: 75.933, y: 27.821, w: 12.222, h: 6.316 },
+    wide: { x: 74.746, y: 20.869, w: 8.244, h: 10.576 },
+    tall: { x: 76.095, y: 30.029, w: 11.083, h: 4.665 },
   },
 ];
