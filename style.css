@@ -430,7 +430,8 @@ body.home { overflow: hidden; }
   left: 40px;
   right: 40px;
   height: 28px;
-  background: radial-gradient(circle at 12px 14px, var(--snow) 7px, var(--line) 7px 10px, transparent 10px) 0 0 / 36px 28px repeat-x;
+  /* 고리 한 칸(24px)을 'space'로 반복 → 창 폭이 바뀌어도 고리가 잘리지 않고 고르게 벌어짐. 고리 선 = 겉선 굵기 */
+  background: radial-gradient(circle at 50% 50%, var(--snow) calc(10px - var(--line-w)), var(--line) calc(10px - var(--line-w)) 10px, transparent 10.5px) center / 24px 28px space no-repeat;
 }
 /* 601px 이상: 프로젝트 | 블로그 두 열 / 600px 이하: 한 열 */
 .link-list {
@@ -539,7 +540,7 @@ body.home { overflow: hidden; }
   .scene { aspect-ratio: 9 / 19; width: min(100vw, 47.37vh); width: min(100vw, 47.37svh); }
   .room-wide { display: none; }
   .room-tall { display: block; }
-  .dora { left: 28.89%; top: 59.6%; width: 42.22%; height: 24.1%; }
+  .dora { left: 32.05%; top: 54.2%; width: 35.9%; height: 20.5%; }   /* 세로 화면: 방 안쪽(뒤)으로 올림 */
   .item { --x: var(--tx); --y: var(--ty); --w: var(--tw); --h: var(--th); }
   .item .art-wide { display: none; }
   .item .art-tall { display: block; }
@@ -553,7 +554,7 @@ body.home { overflow: hidden; }
   .notebook-btn { grid-area: btn; min-width: 56px; min-height: 56px; padding: 6px 10px 4px; font-size: 13px; }
   .notebook-btn .nb-icon { width: 26px; height: 26px; }
   .banner { grid-area: banner; justify-self: center; max-width: 100%; font-size: 15px; padding: .45em 1.1em .4em; }
-  .bubble { width: 76%; bottom: 41%; padding: .7em 1em; }
+  .bubble { width: 76%; bottom: 46.2%; padding: .7em 1em; }
   .bubble-text { font-size: 17px; }
   .bubble.is-bark .bubble-text { font-size: 32px; }
 }
