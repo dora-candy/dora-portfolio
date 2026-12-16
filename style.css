@@ -24,9 +24,12 @@
   --dim: rgba(74, 86, 112, .35);   /* 창이 열렸을 때 뒤를 어둡게 */
   --lift: 0 4px 0 rgba(74, 86, 112, .18);   /* 살짝 떠 있는 그림자 */
 
-  /* 선 — 겉선(물건의 바깥 윤곽 · 버튼 · 카드 테두리)은 굵게, 안쪽 선은 가늘게 */
-  --line-w: 3px;
+  /* 선 — 안쪽 선이 기준, 겉선(물건의 바깥 윤곽 · 버튼 · 카드 테두리)은 딱 2배 */
   --line-w-in: 1.5px;
+  --line-w: calc(var(--line-w-in) * 2);
+  /* 사물 · DORA 겉선은 그림 가장자리 선(안쪽 선 굵기) 바깥에 한 겹 더 두르는 방식이라,
+     한 겹 = 안쪽 선 굵기 → 합치면 겉선이 안쪽 선의 2배 */
+  --outline: var(--line-w-in);
 
   /* 모서리 */
   --r-pill: 999px;   /* 이름판 · 상단 이름 자리 · 돌아가기 */
@@ -41,7 +44,7 @@
 
 /* 600px 이하: 선을 한 단계 가늘게 (작은 화면에서 선이 너무 굵어 보이지 않게) */
 @media (max-width: 600px) {
-  :root { --line-w: 2px; --line-w-in: 1px; }
+  :root { --line-w-in: 1px; }
 }
 
 * { box-sizing: border-box; }
@@ -114,16 +117,16 @@ body.home { overflow: hidden; }
   display: block;
   overflow: visible;
   filter:
-    drop-shadow(var(--line-w) 0 0 var(--ink)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--ink))
-    drop-shadow(0 var(--line-w) 0 var(--ink)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--ink))
+    drop-shadow(var(--outline) 0 0 var(--ink)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--ink))
+    drop-shadow(0 var(--outline) 0 var(--ink)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--ink))
     drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   transition: filter .25s ease;
 }
 .dora:hover .dora-svg,
 .dora:focus-visible .dora-svg {
   filter:
-    drop-shadow(var(--line-w) 0 0 var(--ink)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--ink))
-    drop-shadow(0 var(--line-w) 0 var(--ink)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--ink))
+    drop-shadow(var(--outline) 0 0 var(--ink)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--ink))
+    drop-shadow(0 var(--outline) 0 var(--ink)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--ink))
     drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
 }
 /* 숨 쉬듯 아주 조금 오르내림 */
@@ -169,8 +172,8 @@ body.home { overflow: hidden; }
   overflow: visible;
   /* 평소: 진한 겉선 + 사물과 어울리는 색의 테두리 (+ 꺼져 있는 빛 두 겹) */
   filter:
-    drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
-    drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
+    drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
+    drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
     drop-shadow(var(--line-w) 0 0 var(--c)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--c))
     drop-shadow(0 var(--line-w) 0 var(--c)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--c))
     drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
@@ -183,8 +186,8 @@ body.home { overflow: hidden; }
 .item:focus-visible .item-art,
 .item.is-armed .item-art {
   filter:
-    drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
-    drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
+    drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
+    drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
     drop-shadow(var(--line-w) 0 0 var(--glow-edge)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--glow-edge))
     drop-shadow(0 var(--line-w) 0 var(--glow-edge)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--glow-edge))
     drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
@@ -195,16 +198,16 @@ body.home { overflow: hidden; }
 @keyframes hello {
   0%, 100% {
     filter:
-      drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
-      drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
+      drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
+      drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
       drop-shadow(var(--line-w) 0 0 var(--c)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--c))
       drop-shadow(0 var(--line-w) 0 var(--c)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--c))
       drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   }
   50% {
     filter:
-      drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line))
-      drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line))
+      drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
+      drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
       drop-shadow(var(--line-w) 0 0 var(--glow-edge)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--glow-edge))
       drop-shadow(0 var(--line-w) 0 var(--glow-edge)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--glow-edge))
       drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
@@ -426,7 +429,7 @@ body.home { overflow: hidden; }
   border-radius: var(--r-tile);
   overflow: visible;
 }
-.link-group a .item-art { filter: drop-shadow(var(--line-w) 0 0 var(--line)) drop-shadow(calc(var(--line-w) * -1) 0 0 var(--line)) drop-shadow(0 var(--line-w) 0 var(--line)) drop-shadow(0 calc(var(--line-w) * -1) 0 var(--line)); }
+.link-group a .item-art { filter: drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line)) drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line)); }
 
 /* ---------- DORA 등록증 ---------- */
 .idcard {
