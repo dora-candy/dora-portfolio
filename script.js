@@ -32,7 +32,9 @@
 
   // 페이지 안에 넣어 둔 그림(template)을 꺼내 씀. 없으면 그림 파일로
   function artFor(item, alt, onlyWide) {
-    const t = item.art && document.getElementById(item.art);
+    // 작업 수첩(onlyWide)에는 작은 크기용으로 단순하게 그린 아이콘(icon-…)이 있으면 그걸 씀
+    const small = onlyWide && item.art && document.getElementById(item.art.replace('art-', 'icon-'));
+    const t = small || (item.art && document.getElementById(item.art));
     if (t) {
       const frag = document.createDocumentFragment();
       t.content.querySelectorAll('svg').forEach(function (src) {

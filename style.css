@@ -460,8 +460,8 @@ body.home { overflow: hidden; }
 .link-group a:hover, .link-group a:focus-visible { background: var(--hover); transform: translateY(-2px); }
 .link-group .icon-tile {
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   padding: 5px;
   display: grid;
   place-items: center;
@@ -469,7 +469,7 @@ body.home { overflow: hidden; }
   border: var(--line-w-in) solid var(--line);
   border-radius: var(--r-tile);
 }
-.link-group .icon-tile .item-art, .link-group .icon-tile img { display: block; width: 44px; height: 44px; overflow: visible; }
+.link-group .icon-tile .item-art, .link-group .icon-tile img { display: block; width: 52px; height: 52px; overflow: visible; }
 /* 그림 둘레 겉선: 방 안 사물과 같은 규칙 (안쪽 선 + 그림자 한 겹 = 안쪽 선의 1.5배) */
 .link-group .icon-tile .item-art { filter: drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line)) drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line)); }
 
