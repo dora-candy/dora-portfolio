@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>* { vector-effect: non-scaling-stroke; stroke-width: 3px; }</style>
-  <g stroke="#4a5670" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="12" y="8" width="42" height="50" rx="7" fill="#6C9CE4"/>
-    <rect x="20" y="14" width="28" height="38" rx="4" fill="#fbfdff"/>
-    <path d="M26 24 h16 M26 32 h16 M26 40 h10" fill="none"/>
-    <path d="M8 18 h10 M8 30 h10 M8 42 h10" fill="none"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>작업 수첩</title><style>* { vector-effect: non-scaling-stroke; stroke-width: 1.5px; } .out { stroke-width: 2.25px; }</style><g stroke="#4a5670" stroke-linejoin="round" stroke-linecap="round"><rect class="out" x="14" y="8" width="40" height="50" rx="7" fill="#6C9CE4"/><rect x="22" y="15" width="26" height="36" rx="4" fill="#fbfdff"/><path d="M28 25 h14 M28 33 h14 M28 41 h8" fill="none"/><path class="out" d="M9 19 h10 M9 31 h10 M9 43 h10" fill="none"/></g></svg>
