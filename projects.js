@@ -26,7 +26,7 @@ const ROOM_ITEMS = [
     art: 'art-lightstick',
     alt: 'LP 플레이어 옆 굿즈 코너의 응원봉',
     color: '#8fb3ee',
-    wide: { x: 26.45, y: 28, w: 7.5, h: 18 },
+    wide: { x: 27, y: 26, w: 7.5, h: 18 },
     tall: { x: 32.594, y: 35.368, w: 12.222, h: 9.474 },
   },
   {
