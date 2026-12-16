@@ -30,6 +30,20 @@
     setBanner(item.name);
   }
 
+  // 페이지 안에 넣어 둔 그림(template)을 꺼내 씀. 없으면 그림 파일로
+  function artFor(item, alt) {
+    const t = item.art && document.getElementById(item.art);
+    if (t) {
+      const svg = t.content.firstElementChild.cloneNode(true);
+      if (alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', alt); svg.removeAttribute('aria-hidden'); }
+      return svg;
+    }
+    const img = document.createElement('img');
+    img.src = item.image;
+    img.alt = alt;
+    return img;
+  }
+
   // 1) 방 안 사물 만들기
   ROOM_ITEMS.forEach(function (item) {
     const el = document.createElement(item.href ? 'a' : 'button');
@@ -52,10 +66,7 @@
     s.setProperty('--tw', item.tall.w + '%');
     s.setProperty('--th', item.tall.h + '%');
 
-    const img = document.createElement('img');
-    img.src = item.image;
-    img.alt = item.alt;
-    el.appendChild(img);
+    el.appendChild(artFor(item, item.alt));
 
     el.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'mouse') setBanner(item.name);
@@ -108,9 +119,7 @@
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = item.href;
-      const icon = document.createElement('img');
-      icon.src = item.image;
-      icon.alt = '';
+      const icon = artFor(item, '');
       const label = document.createElement('span');
       label.textContent = item.name;
       a.appendChild(icon);
@@ -197,6 +206,7 @@
   }
 
   function say(text, holdMs, onDone) {
+    if (text !== '왕왕!') bubble.classList.remove('is-bark');
     clearInterval(typingTimer);
     clearTimeout(hideTimer);
     // 뿅: 애니메이션을 처음부터 다시
@@ -232,9 +242,24 @@
   dora.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') resetBanner(); });
   dora.addEventListener('focus', function () { setBanner(DORA_TEXT); });
   dora.addEventListener('blur', function () { resetBanner(); });
+  let taps = [];   // 빠르게 세 번 누르면 왕왕! (이스터에그)
   dora.addEventListener('click', function (e) {
     e.stopPropagation();
     disarm();
+    const now = Date.now();
+    taps = taps.filter(function (t) { return now - t < 700; });
+    taps.push(now);
+    if (taps.length >= 3) {
+      taps = [];
+      says.textContent = '왕왕!';
+      bubble.classList.add('is-bark');
+      say('왕왕!', 1500);
+      dora.classList.remove('is-hop');
+      void dora.offsetWidth;
+      dora.classList.add('is-hop');
+      setTimeout(function () { dora.classList.remove('is-hop'); }, 600);
+      return;
+    }
     let n;
     do { n = Math.floor(Math.random() * LINES.length); } while (n === lastLine && LINES.length > 1);
     lastLine = n;

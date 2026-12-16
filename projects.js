@@ -7,7 +7,8 @@
   href   : 누르면 갈 곳 (없으면 이동하지 않는 사물, 예: 선물 상자)
   newTab : true면 새 탭으로 엶 (외부 사이트)
   group  : ‘작업 수첩’에서 묶을 이름 (없으면 수첩에 넣지 않음)
-  image  : images 폴더의 그림
+  image  : images 폴더의 그림 (원본 파일)
+  art    : index.html 안에 넣은 같은 그림(template id) — 선 굵기를 공통 값으로 조절하려고 이걸 씀
   alt    : 그림 설명
   color  : 평소 테두리 색
   wide   : 넓은 화면(가로 1600 × 세로 1000 장면)에서의 위치 · 크기, 장면 대비 %
@@ -22,6 +23,7 @@ const ROOM_ITEMS = [
     href: 'sm.html',
     group: '프로젝트',
     image: 'images/lightstick.svg',
+    art: 'art-lightstick',
     alt: 'LP 플레이어 옆 굿즈 코너의 응원봉',
     color: '#8fb3ee',
     wide: { x: 26.875, y: 29, w: 7.5, h: 18 },
@@ -33,6 +35,7 @@ const ROOM_ITEMS = [
     href: 'tearwalk.html',
     group: '프로젝트',
     image: 'images/cleanser.svg',
+    art: 'art-cleanser',
     alt: '케어 바구니 앞에 겹쳐 놓인 눈물 세정제 병',
     color: '#9fc2e8',
     wide: { x: 15.625, y: 80, w: 7.5, h: 16 },
@@ -45,6 +48,7 @@ const ROOM_ITEMS = [
     newTab: true,
     group: '블로그',
     image: 'images/laptop.svg',
+    art: 'art-laptop',
     alt: '책상 위 노트북',
     color: '#e3c9a0',
     wide: { x: 69.375, y: 36.7, w: 13.75, h: 14.5 },
@@ -54,6 +58,7 @@ const ROOM_ITEMS = [
     id: 'gift',
     name: '곧 새 프로젝트가 도착해요',
     image: 'images/gift.svg',
+    art: 'art-gift',
     alt: '리본 달린 선물 상자',
     color: '#a9c4f0',
     wide: { x: 80.625, y: 21, w: 7.5, h: 12 },
