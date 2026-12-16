@@ -62,11 +62,23 @@ body {
 /* 모든 그림의 선: 그림 크기와 상관없이 화면에서 같은 굵기
    안쪽 선은 --line-w-in, 바깥 윤곽(class="out")은 --line-w.
    사물 · DORA의 바깥 윤곽은 그림 전체 모양을 따라 그리는 테두리(filter)로 만듦 */
-.room-art *, .item-art *, .dora-svg * {
+.room-art *, .item-art *, .dora-svg *, .nb-icon * {
   vector-effect: non-scaling-stroke;
   stroke-width: var(--line-w-in);
 }
-.room-art .out { stroke-width: var(--line-w); }
+.room-art .out, .nb-icon .out { stroke-width: var(--line-w); }
+
+/* 창밖: 바람에 날리며 내리는 눈 + 살짝 흔들리는 나무 */
+.room-art .snowfall { animation: snow-fall 9s linear infinite; }
+@keyframes snow-fall {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--drift), var(--fall)); }
+}
+.room-art .tree { animation: tree-sway 4.8s ease-in-out infinite alternate; }
+@keyframes tree-sway {
+  from { transform: skewX(2deg); }
+  to { transform: skewX(-4deg); }
+}
 
 /* 키보드 초점 표시 (공통) */
 :focus { outline: none; }
@@ -201,6 +213,27 @@ body.home { overflow: hidden; }
   transform: scale(1.1);
 }
 
+/* 사물이 하나씩 차례로 빛났다 사라짐 (4개 × 2.5초 = 10초에 한 바퀴, 순서는 script.js가 --glow-d로 정함)
+   가리키면 이 반짝임 대신 가리킴 빛이 보임 */
+.item .item-art {
+  animation: turn-glow 10s ease-in-out var(--glow-d, 0s) infinite;
+}
+.item:hover .item-art, .item:focus-visible .item-art, .item.is-armed .item-art { animation: none; }
+@keyframes turn-glow {
+  0%, 25%, 100% {
+    filter:
+      drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
+      drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
+      drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
+  }
+  10%, 15% {
+    filter:
+      drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
+      drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
+      drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
+  }
+}
+
 /* 처음 들어왔을 때 한 번 반짝임 */
 @keyframes hello {
   0%, 100% {
@@ -279,7 +312,7 @@ body.home { overflow: hidden; }
   font-size: 14px;
   transition: transform .2s ease, background .2s ease;
 }
-.notebook-btn img { width: 30px; height: 30px; }
+.notebook-btn .nb-icon { width: 30px; height: 30px; display: block; }
 .notebook-btn:hover, .notebook-btn:focus-visible,
 .logo:hover, .logo:focus-visible { background: var(--hover); transform: translateY(-2px); }
 
@@ -423,16 +456,20 @@ body.home { overflow: hidden; }
   transition: transform .2s ease, background .2s ease;
 }
 .link-group a:hover, .link-group a:focus-visible { background: var(--hover); transform: translateY(-2px); }
-.link-group a .item-art, .link-group a img {
+.link-group .icon-tile {
   flex: none;
   width: 56px;
   height: 56px;
-  padding: 6px;
+  padding: 5px;
+  display: grid;
+  place-items: center;
   background: var(--sky-soft);
+  border: var(--line-w-in) solid var(--line);
   border-radius: var(--r-tile);
-  overflow: visible;
 }
-.link-group a .item-art { filter: drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line)) drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line)); }
+.link-group .icon-tile .item-art, .link-group .icon-tile img { display: block; width: 44px; height: 44px; overflow: visible; }
+/* 그림 둘레 겉선: 방 안 사물과 같은 규칙 (안쪽 선 + 그림자 한 겹 = 안쪽 선의 1.5배) */
+.link-group .icon-tile .item-art { filter: drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line)) drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line)); }
 
 /* ---------- DORA 등록증 ---------- */
 .idcard {
@@ -512,7 +549,7 @@ body.home { overflow: hidden; }
   }
   .logo { grid-area: logo; align-self: center; }
   .notebook-btn { grid-area: btn; min-width: 56px; min-height: 56px; padding: 6px 10px 4px; font-size: 13px; }
-  .notebook-btn img { width: 26px; height: 26px; }
+  .notebook-btn .nb-icon { width: 26px; height: 26px; }
   .banner { grid-area: banner; justify-self: center; max-width: 100%; font-size: 15px; padding: .45em 1.1em .4em; }
   .bubble { width: 76%; bottom: 41%; padding: .7em 1em; }
   .bubble-text { font-size: 17px; }
@@ -523,14 +560,14 @@ body.home { overflow: hidden; }
 @media (orientation: landscape) and (max-height: 500px) {
   .logo, .banner, .bubble-text { font-size: 14px; }
   .notebook-btn { min-width: 48px; min-height: 48px; padding: 4px 8px; font-size: 12px; }
-  .notebook-btn img { width: 22px; height: 22px; }
+  .notebook-btn .nb-icon { width: 22px; height: 22px; }
 }
 
 /* 움직임 줄이기 설정을 쓰는 사람에게는 반짝임 · 커짐 · 폴짝 · 흔들림 없음 */
 @media (prefers-reduced-motion: reduce) {
   .scene.is-hello .item .item-art, .item { animation: none; }
   .bubble.is-popping, .notebook[open], .idcard[open] { animation: none; }
-  .dora-breath, .dora.is-hop .dora-svg { animation: none; }
+  .dora-breath, .dora.is-hop .dora-svg, .room-art .snowfall, .room-art .tree { animation: none; }
   .bubble { transition: none; }
   .typed::after { content: none; }
   .item .item-art { transition: none; }

@@ -55,6 +55,7 @@
     const sw = SWAY[i % SWAY.length];
     el.style.setProperty('--wob-t', sw[0] + 's');
     el.style.setProperty('--wob-d', sw[1] + 's');
+    el.style.setProperty('--glow-d', (i * 2.5) + 's');   // 하나씩 차례로 빛남
   }
 
   // 1) 방 안 사물 만들기
@@ -132,7 +133,9 @@
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = item.href;
-      const icon = artFor(item, '', true);
+      const icon = document.createElement('span');
+      icon.className = 'icon-tile';
+      icon.appendChild(artFor(item, '', true));
       const label = document.createElement('span');
       label.textContent = item.name;
       a.appendChild(icon);
