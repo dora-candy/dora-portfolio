@@ -19,6 +19,8 @@
   --muted: #7A86A3;       /* 작은 이름표 글자 */
   --ink: #1B1B1F;         /* DORA 캐릭터 선 · 키보드 초점 표시 */
   --glow: #FFCF4D;        /* 가리킴 · 반짝임의 빛 */
+  /* 빛: 안쪽은 하얗고 진하게(좁게) → 바깥만 살짝 노랗게. 옆으로 많이 퍼지지 않음 */
+  --glow-on: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px rgba(255, 207, 77, .9));
     --close: #F5B7A8;       /* 닫기 버튼 · 등록증 뒷장 */
   --dim: rgba(74, 86, 112, .35);   /* 창이 열렸을 때 뒤를 어둡게 */
   --lift: 0 4px 0 rgba(74, 86, 112, .18);   /* 살짝 떠 있는 그림자 */
@@ -130,7 +132,7 @@ body.home { overflow: hidden; }
   filter:
     drop-shadow(var(--outline) 0 0 var(--ink)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--ink))
     drop-shadow(0 var(--outline) 0 var(--ink)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--ink))
-    drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
+    drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   transition: filter .25s ease;
 }
 .dora:hover .dora-svg,
@@ -138,7 +140,7 @@ body.home { overflow: hidden; }
   filter:
     drop-shadow(var(--outline) 0 0 var(--ink)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--ink))
     drop-shadow(0 var(--outline) 0 var(--ink)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--ink))
-    drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
+    var(--glow-on);
 }
 /* 숨 쉬듯 아주 조금 오르내림 */
 .dora-breath {
@@ -185,7 +187,7 @@ body.home { overflow: hidden; }
   filter:
     drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
     drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
-    drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
+    drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   transform-origin: center bottom;
   transition: filter .25s ease, transform .25s ease;
 }
@@ -209,7 +211,7 @@ body.home { overflow: hidden; }
   filter:
     drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
     drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
-    drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
+    var(--glow-on);
   transform: scale(1.1);
 }
 
@@ -224,13 +226,13 @@ body.home { overflow: hidden; }
     filter:
       drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
       drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
-      drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
+      drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   }
   10%, 15% {
     filter:
       drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
       drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
-      drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
+      var(--glow-on);
   }
 }
 
@@ -240,13 +242,13 @@ body.home { overflow: hidden; }
     filter:
       drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
     drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
-      drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
+      drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 255, 255, 0)) drop-shadow(0 0 0 rgba(255, 207, 77, 0));
   }
   50% {
     filter:
       drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line))
     drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line))
-      drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--glow));
+      var(--glow-on);
     transform: scale(1.14) translateY(-4%);
   }
 }
