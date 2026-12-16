@@ -179,15 +179,14 @@ body.home { overflow: hidden; }
 }
 .item .art-tall { display: none; }
 
-/* 사물마다 다른 박자로 살짝 흔들림 (세기 · 빠르기는 script.js가 한 번 흔들릴 때마다 새로 뽑음) */
+/* 사물이 살랑살랑: 바닥을 축으로 좌우 1.6도, 사인 곡선처럼 부드럽게 (박자는 script.js에서 사물마다 하나로 고정) */
 .item {
   transform-origin: 50% 100%;
-  animation: wobble var(--wob-t, 3s) ease-in-out var(--wob-d, 0s) infinite;
+  animation: wobble var(--wob-t, 4.6s) cubic-bezier(.37, 0, .63, 1) var(--wob-d, 0s) infinite alternate;
 }
 @keyframes wobble {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(var(--wob-a, 2deg)); }
-  75% { transform: rotate(calc(var(--wob-a, 2deg) * -1)); }
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
 }
 .item:hover, .item:focus-visible, .item.is-armed { animation-play-state: paused; }
 

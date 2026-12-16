@@ -49,19 +49,16 @@
     return img;
   }
 
-  // 사물이 저마다 다른 박자로 살짝 흔들림 — 한 번 흔들릴 때마다 세기 · 빠르기를 새로 뽑음
-  function wobble(el) {
-    function pick() {
-      el.style.setProperty('--wob-a', (1.2 + Math.random() * 1.8).toFixed(2) + 'deg');
-      el.style.setProperty('--wob-t', (2.4 + Math.random() * 2.2).toFixed(2) + 's');
-    }
-    pick();
-    el.style.setProperty('--wob-d', (-Math.random() * 3).toFixed(2) + 's');
-    el.addEventListener('animationiteration', function (e) { if (e.target === el) pick(); });
+  // 사물이 살랑살랑 흔들림 — 사물마다 정해진 박자 하나로 부드럽게 (도중에 바꾸지 않음)
+  const SWAY = [[4.2, -0.4], [5.0, -2.1], [4.6, -1.2], [5.4, -3.0]];   // [한 번 흔들리는 시간(초), 시작 위치(초)]
+  function wobble(el, i) {
+    const sw = SWAY[i % SWAY.length];
+    el.style.setProperty('--wob-t', sw[0] + 's');
+    el.style.setProperty('--wob-d', sw[1] + 's');
   }
 
   // 1) 방 안 사물 만들기
-  ROOM_ITEMS.forEach(function (item) {
+  ROOM_ITEMS.forEach(function (item, i) {
     const el = document.createElement(item.href ? 'a' : 'button');
     el.className = 'item item-' + item.id;
     if (item.href) {
@@ -82,7 +79,7 @@
     s.setProperty('--th', item.tall.h + '%');
 
     el.appendChild(artFor(item, item.alt));
-    wobble(el);
+    wobble(el, i);
 
     el.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'mouse') setBanner(item.name);
