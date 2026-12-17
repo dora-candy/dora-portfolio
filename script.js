@@ -21,6 +21,22 @@
     if (armed) armed.classList.remove('is-armed');
     armed = null;
     setBanner(DEFAULT_TEXT);
+    hideHint();
+  }
+
+  // 휴대폰 첫 누름 안내: 화면 아래 흰 알림이 2.5초 떴다가 사라짐
+  const hint = document.querySelector('.tap-hint');
+  let hintTimer = null;
+  function showHint(text) {
+    clearTimeout(hintTimer);
+    hint.textContent = text;
+    hint.classList.add('is-show');
+    hintTimer = setTimeout(hideHint, 2500);
+  }
+  function hideHint() {
+    clearTimeout(hintTimer);
+    hint.classList.remove('is-show');
+    hintTimer = setTimeout(function () { hint.textContent = ''; }, 300);
   }
 
   function arm(el, item) {
@@ -94,17 +110,21 @@
     el.addEventListener('blur', function () { resetBanner(); });
 
     el.addEventListener('click', function (e) {
-      if (!item.href) {           // 선물 상자: 이동하지 않고 이름만 보여 줌
-        arm(el, item);
+      if (!item.href) {           // 선물 상자: 이동할 곳이 없으니 한 번 누르면 바로 안내 창
         e.stopPropagation();
+        disarm();
+        setBanner(item.name);
+        openGift(el);
         return;
       }
-      if (lastPointer !== 'mouse' && armed !== el) { // 휴대폰 첫 누름: 빛나고 이름만
+      if (lastPointer !== 'mouse' && armed !== el) { // 휴대폰 첫 누름: 빛나고 이름 + 아래 안내
         e.preventDefault();
         e.stopPropagation();
         arm(el, item);
+        showHint(item.newTab ? '한 번 더 누르면 블로그가 새 탭에서 열려요!' : '한 번 더 누르면 프로젝트로 이동해요!');
         return;
       }
+      hideHint();
       if (item.newTab) disarm(); // 새 탭으로 갈 때는 이 탭을 원래대로
     });
 
@@ -167,6 +187,7 @@
     disarm();
     if (notebook.open) return;
     if (idcard.open) idcard.close();
+    if (giftcard.open) giftcard.close();
     notebook.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
   });
@@ -191,6 +212,7 @@
     disarm();
     if (idcard.open) return;          // 여러 번 눌러도 한 장만
     if (notebook.open) notebook.close();
+    if (giftcard.open) giftcard.close();
     idcard.showModal();
     logoBtn.setAttribute('aria-expanded', 'true');
   });
@@ -199,6 +221,23 @@
   idcard.addEventListener('close', function () {
     logoBtn.setAttribute('aria-expanded', 'false');
     logoBtn.focus();
+  });
+
+  // 선물 상자 창: 열기 · 닫기 (✕ · Esc · 바깥 누르기), 닫으면 선물 상자로 초점이 돌아감
+  const giftcard = document.getElementById('giftcard');
+  let giftOpener = null;
+  function openGift(opener) {
+    if (giftcard.open) return;
+    if (notebook.open) notebook.close();
+    if (idcard.open) idcard.close();
+    giftOpener = opener;
+    giftcard.showModal();
+  }
+  giftcard.querySelector('.giftcard-close').addEventListener('click', function () { giftcard.close(); });
+  giftcard.addEventListener('click', function (e) { if (e.target === giftcard) giftcard.close(); });
+  giftcard.addEventListener('close', function () {
+    resetBanner();
+    if (giftOpener) giftOpener.focus();
   });
 
   // 3) 말풍선: 화면에 들어오면 자기소개 → 사물 반짝임 → 4초 뒤 사라짐

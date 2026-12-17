@@ -474,6 +474,38 @@ body.home { overflow: hidden; }
 /* 그림 둘레 겉선: 방 안 사물과 같은 규칙 (안쪽 선 + 그림자 한 겹 = 안쪽 선의 1.5배) */
 .link-group .icon-tile .item-art { filter: drop-shadow(var(--outline) 0 0 var(--line)) drop-shadow(calc(var(--outline) * -1) 0 0 var(--line)) drop-shadow(0 var(--outline) 0 var(--line)) drop-shadow(0 calc(var(--outline) * -1) 0 var(--line)); }
 
+/* ---------- 선물 상자 창 (등록증과 같은 카드 · 같은 규칙) ---------- */
+.giftcard { text-align: center; }
+.giftcard-icon { display: block; width: 88px; height: 88px; margin: 0 auto 10px; }
+.giftcard .idcard-title { margin-bottom: 8px; word-break: keep-all; }
+.giftcard-desc { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+
+/* ---------- 휴대폰 첫 누름 안내 (화면 아래 흰 알림, 2.5초 뒤 사라짐) ---------- */
+.tap-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  background: var(--snow);
+  color: var(--line);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--r-pill);
+  box-shadow: var(--lift);
+  font-family: var(--font-title);
+  font-size: 16px;
+  text-align: center;
+  word-break: keep-all;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.tap-hint:empty { display: none; }
+.tap-hint.is-show { opacity: 1; transform: translate(-50%, 0); }
+
 /* ---------- DORA 등록증 ---------- */
 .idcard {
   width: min(400px, calc(100vw - 40px));
@@ -570,6 +602,7 @@ body.home { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .scene.is-hello .item .item-art, .item { animation: none; }
   .bubble.is-popping, .notebook[open], .idcard[open] { animation: none; }
+  .tap-hint { transition: none; transform: translate(-50%, 0); }
   .dora-breath, .dora.is-hop .dora-svg, .room-art .snowfall, .room-art .tree { animation: none; }
   .bubble { transition: none; }
   .typed::after { content: none; }
