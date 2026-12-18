@@ -9,7 +9,9 @@
   --dora-blue: #6C9CE4;   /* 브랜드 포인트: 원본 소용돌이의 진한 파랑 */
   --sky: #C0D8FC;         /* 보조 파랑: 원본 소용돌이의 연한 파랑 */
   --sky-soft: #E0ECFE;    /* 하늘을 더 밝게: 아이콘 타일 · 벽 */
-  --page: #DCE8FB;        /* 장면 바깥 (겨울 하늘) */
+  --page: #DCE8FB;        /* 장면 바깥 (겨울 하늘) — 프로젝트 페이지 바탕 */
+  --room-wall: #EEF4FE;   /* 방 그림의 벽 · 바닥 색 (방 화면에서 그림이 닿지 않는 가장자리를 이 색으로) */
+  --room-floor: #F0E2C8;
   --snow: #FBFDFF;        /* 종이 · 말풍선 · 카드 안쪽 */
   --cream: #F8F1E3;       /* 수첩 · 등록증 · 상단 이름판 */
   --cream-rule: #EADFC8;  /* 수첩 줄 · 구분선 */
@@ -87,17 +89,25 @@ body {
 :focus-visible { outline: var(--line-w) dashed var(--ink); outline-offset: 4px; }
 
 /* ---------- P01 장면: 화면 한 장 = 게임 화면 ---------- */
-body.home { overflow: hidden; }
+body.home { overflow: hidden; background: transparent; }
+/* 방 화면의 가장자리(아이폰 상태 막대 · 아래 도구 막대 뒤 등 그림이 닿지 않는 곳)는
+   위는 벽 색, 아래는 바닥 색 → 방이 이어진 것처럼 보임 */
+html:has(> body.home) { background: linear-gradient(var(--room-wall) 50%, var(--room-floor) 50%) fixed; }
 .stage {
   height: 100vh;
   height: 100svh;
   display: grid;
   place-items: center;
+  /* viewport-fit=cover로 화면 끝까지 그리되, 버튼 · 장면은 노치 · 도구 막대를 피한 안쪽에 */
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
 .scene {
   position: relative;
   width: min(100vw, 160vh);
-  width: min(100vw, 160svh);
+  /* 노치 · 도구 막대(안전 영역)를 뺀 높이 안에 들어오게 */
+  width: min(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px),
+             (100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1.6);
   aspect-ratio: 16 / 10;
   /* 방 그림이 틀 밖으로 이어져 그려져서, 화면 비율이 달라 남는 곳도 벽 · 바닥으로 채워짐 (body.home이 스크롤을 막음) */
   overflow: visible;
@@ -571,7 +581,12 @@ body.home { overflow: hidden; }
 
 /* ---------- 휴대폰 세로: 같은 방을 세로로 길게(900 × 1900) 다시 배치 ---------- */
 @media (orientation: portrait) and (max-aspect-ratio: 4/5) {
-  .scene { aspect-ratio: 9 / 19; width: min(100vw, 47.37vh); width: min(100vw, 47.37svh); }
+  .scene {
+    aspect-ratio: 9 / 19;
+    width: min(100vw, 47.37vh);
+    width: min(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px),
+               (100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * .4737);
+  }
   .room-wide { display: none; }
   .room-tall { display: block; }
   .dora { left: 32.05%; top: 54.2%; width: 35.9%; height: 20.5%; }   /* 세로 화면: 방 안쪽(뒤)으로 올림 */
