@@ -92,11 +92,8 @@ body {
 body.home { overflow: hidden; background: var(--room-floor) linear-gradient(var(--room-wall) 50%, var(--room-floor) 50%); min-height: 100svh; }
 /* 방 화면의 가장자리(아이폰 상태 막대 · 아래 도구 막대 뒤 등 그림이 닿지 않는 곳)는
    위는 벽 색, 아래는 바닥 색 → 방이 이어진 것처럼 보임 */
-/* 아이폰 사파리는 위 · 아래 막대 색을 둘 다 페이지 배경 '색'에서 가져감 → 배경색 = 바닥 색(아래 막대).
-   위 막대는 화면 맨 위에 붙은 벽 색 띠(.edge-top)를 맨 앞에 두어 그 색을 쓰게 함 */
+/* 아이폰 사파리는 위 · 아래 막대 색을 둘 다 페이지 배경 '색'에서 가져감 (화면 끝 띠 · theme-color는 안 봄) → 바닥 색으로 통일 (51일차 내 결정) */
 html:has(> body.home) { background: var(--room-floor) linear-gradient(var(--room-wall) 50%, var(--room-floor) 50%) fixed; }
-.edge { position: fixed; left: 0; right: 0; z-index: 30; pointer-events: none; }
-.edge-top { top: 0; height: env(safe-area-inset-top, 0px); background: var(--room-wall); }
 .stage {
   height: 100vh;
   height: 100svh;
