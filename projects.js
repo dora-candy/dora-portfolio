@@ -35,7 +35,7 @@ const ROOM_ITEMS = [
     group: '프로젝트',
     image: 'images/cleanser.svg',
     art: 'art-cleanser',
-    alt: '케어 바구니 앞에 겹쳐 놓인 눈물 세정제 병',
+    alt: '케어 상자 앞에 놓인 눈물 세정제 병',
     wide: { x: 17.967, y: 80.064, w: 4.577, h: 17.415 },
     tall: { x: 19.646, y: 76.325, w: 7.501, h: 8.532 },
   },
