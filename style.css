@@ -92,7 +92,10 @@ body {
 body.home { overflow: hidden; background: transparent; }
 /* 방 화면의 가장자리(아이폰 상태 막대 · 아래 도구 막대 뒤 등 그림이 닿지 않는 곳)는
    위는 벽 색, 아래는 바닥 색 → 방이 이어진 것처럼 보임 */
-html:has(> body.home) { background: linear-gradient(var(--room-wall) 50%, var(--room-floor) 50%) fixed; }
+html:has(> body.home) { background: var(--room-floor) linear-gradient(var(--room-wall) 50%, var(--room-floor) 50%) fixed; }
+.edge { position: fixed; left: 0; right: 0; z-index: 0; pointer-events: none; }
+.edge-top { top: 0; height: env(safe-area-inset-top, 0px); background: var(--room-wall); }
+.edge-bottom { bottom: 0; height: env(safe-area-inset-bottom, 0px); background: var(--room-floor); }
 .stage {
   height: 100vh;
   height: 100svh;
@@ -271,10 +274,11 @@ html:has(> body.home) { background: linear-gradient(var(--room-wall) 50%, var(--
 
 /* 상단: DORA 버튼 · 이름 자리 · 작업 수첩 버튼 */
 .hud {
-  position: absolute;
-  top: 2.5%;
-  left: 2%;
-  right: 2%;
+  /* 방 그림이 화면 끝까지 이어지므로, 위 버튼 · 안내 문구는 방 틀이 아니라 화면 위쪽 끝에 붙임 (노치 · 상태 막대는 피함) */
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  left: calc(env(safe-area-inset-left, 0px) + 20px);
+  right: calc(env(safe-area-inset-right, 0px) + 20px);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: start;
@@ -594,7 +598,9 @@ html:has(> body.home) { background: linear-gradient(var(--room-wall) 50%, var(--
   .item .art-wide { display: none; }
   .item .art-tall { display: block; }
   .hud {
-    top: 1.6%;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: calc(env(safe-area-inset-left, 0px) + 14px);
+    right: calc(env(safe-area-inset-right, 0px) + 14px);
     grid-template-columns: 1fr auto;
     grid-template-areas: "logo btn" "banner banner";
     row-gap: 10px;
